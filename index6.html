@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Northstar Regional Bank</title>
+
+<style>
+:root {
+    --navy: #102b4e;
+    --blue: #1769aa;
+    --light: #eaf3fb;
+    --bg: #f4f7fa;
+    --white: #ffffff;
+    --green: #16845b;
+    --red: #c34d55;
+    --muted: #718096;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: #17283c;
+}
+
+.hidden {
+    display: none !important;
+}
+
+header {
+    background: white;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e4eaf0;
+}
+
+.brand {
+    color: var(--navy);
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.brand span {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+}
+
+main {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.login-box {
+    max-width: 430px;
+    margin: 70px auto;
+    padding: 35px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 35px #0000000a;
+}
+
+h1 {
+    color: var(--navy);
+}
+
+label {
+    display: block;
+    margin: 18px 0 8px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #d8e0e8;
+    border-radius: 8px;
+    outline: none;
+}
+
+input:focus {
+    border-color: var(--blue);
+}
+
+button {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.primary {
+    background: var(--blue);
+    color: white;
+    border: none;
+    padding: 14px 20px;
+    border-radius: 8px;
+}
+
+.wide {
+    width: 100%;
+    margin-top: 20px;
+}
+
+.demo-note {
+    margin-top: 22px;
+    padding: 15px;
+    background: var(--light);
+    border-radius: 8px;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.error {
+    color: var(--red);
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+/* DASHBOARD */
+
+.dashboard-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.logout {
+    background: white;
+    border: 1px solid #ddd;
+    padding: 11px 18px;
+    border-radius: 8px;
+}
+
+.balance-card {
+    background: linear-gradient(120deg, #102b4e, #1c5686);
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin-top: 25px;
+}
+
+.balance-card small {
+    color: #c8d9e9;
+}
+
+.balance {
+    font-size: 38px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.actions {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.action {
+    background: white;
+    border: 1px solid #e4eaf0;
+    border-radius: 12px;
+    padding: 22px;
+    text-align: left;
+    color: var(--navy);
+}
+
+.action:hover {
+    border-color: var(--blue);
+}
+
+.action span {
+    display: block;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.section-title {
+    margin: 30px 0 15px;
+    color: var(--navy);
+}
+
+.transactions {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #e4eaf0;
+}
+
+.transaction-header,
+.transaction {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 10px;
+    padding: 17px;
+    border-bottom: 1px solid #eee;
+    font-size: 12px;
+}
+
+.transaction-header {
+    background: #f9fbfd;
+    font-weight: bold;
+    color: var(--muted);
+}
+
+.amount {
+    text-align: right;
+    font-weight: bold;
+}
+
+.deposit {
+    color: var(--green);
+}
+
+.expense {
+    color: #263b51;
+}
+
+.filters {
+    display: flex;
+    gap: 8px;
+    padding: 15px;
+}
+
+.filter {
+    padding: 8px 13px;
+    border: none;
+    border-radius: 6px;
+    background: #edf2f7;
+    color: #526579;
+}
+
+.filter.active {
+    background: var(--blue);
+    color: white;
+}
+
+.add {
+    padding: 15px;
+    border: none;
+    color: var(--blue);
+    background: white;
+}
+
+/* MODAL */
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: #0008;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+}
+
+.modal {
+    width: 100%;
+    max-width: 420px;
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+}
+
+.modal h2 {
+    color: var(--navy);
+}
+
+.modal-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.secondary {
+    background: white;
+    border: 1px solid #ddd;
+    padding: 12px;
+    border-radius: 7px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.disclaimer {
+    display: inline-block;
+    background: #fff1d8;
+    color: #8a5c09;
+    padding: 10px 15px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+@media(max-width:650px) {
+    .actions {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .balance {
+        font-size: 30px;
+    }
+
+    .transaction-header,
+    .transaction {
+        grid-template-columns: 1.5fr 1fr 1fr;
+        font-size: 10px;
+        padding: 12px;
+    }
+
+    .transaction-header div:nth-child(3),
+    .transaction div:nth-child(3) {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">
+        NORTHSTAR
+        <span>REGIONAL BANK</span>
+    </div>
+    <small>Personal Banking</small>
+</header>
+
+<main>
+
+<!-- LOGIN -->
+
+<section id="loginView" class="login-box">
+
+    <h1>Welcome Back</h1>
+    <p>Sign in to access your banking dashboard.</p>
+
+    <form id="loginForm">
+
+        <label>Email Address</label>
+        <input
+            type="email"
+            id="email"
+            placeholder="Enter email address"
+            required
+        >
+
+        <label>Password</label>
+        <input
+            type="password"
+            id="password"
+            placeholder="Enter password"
+            required
+        >
+
+        <button class="primary wide" type="submit">
+            Sign In
+        </button>
+
+        <div id="loginError" class="error"></div>
+
+    </form>
+
+    <div class="demo-note">
+        <strong>DEMO CREDENTIALS</strong><br>
+        Email: demo.fredrickson@example.edu<br>
+        Password: DemoUser2026!
+    </div>
+
+</section>
+
+
+<!-- DASHBOARD -->
+
+<section id="dashboardView" class="hidden">
+
+    <div class="dashboard-heading">
+        <div>
+            <h1>Welcome, Fredrickson</h1>
+            <p>Here's your account overview.</p>
+        </div>
+
+        <button class="logout" onclick="logout()">
+            Sign Out
+        </button>
+    </div>
+
+
+    <div class="balance-card">
+
+        <small>Available Checking Balance</small>
+
+        <div class="balance" id="balance">
+            $10,000.00
+        </div>
+
+        <small>Checking Account · •••• 4821</small>
+
+        <p>FREDRICKSON RICHARD ARTHUR</p>
+
+    </div>
+
+
+    <h2 class="section-title">Quick Actions</h2>
+
+    <div class="actions">
+
+        <button class="action" onclick="openModal('Transfer')">
+            <span>⇄</span>
+            Transfer
+        </button>
+
+        <button class="action" onclick="openModal('Pay Bills')">
+            <span>▤</span>
+            Pay Bills
+        </button>
+
+        <button class="action" onclick="openModal('Deposit')">
+            <span>＋</span>
+            Deposit
+        </button>
+
+        <button class="action" onclick="openModal('Cards')">
+            <span>▣</span>
+            Cards
+        </button>
+
+    </div>
+
+
+    <h2 class="section-title">Recent Transactions</h2>
+
+    <div class="transactions">
+
+        <div class="filters">
+            <button class="filter active" onclick="filterTransactions('All',this)">All</button>
+            <button class="filter" onclick="filterTransactions('Deposits',this)">Deposits</button>
+            <button class="filter" onclick="filterTransactions('Expenses',this)">Expenses</button>
+        </div>
+
+        <div class="transaction-header">
+            <div>Description</div>
+            <div>Date</div>
+            <div>Status</div>
+            <div class="amount">Amount</div>
+        </div>
+
+        <div id="transactionList"></div>
+
+        <button class="add" onclick="addMockTransaction()">
+            + Add Mock Transaction
+        </button>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- MODAL -->
+
+<div id="overlay" class="overlay hidden">
+
+    <div class="modal">
+
+        <h2 id="modalTitle"></h2>
+
+        <div id="modalContent"></div>
+
+        <div class="modal-buttons">
+
+            <button class="secondary" onclick="closeModal()">
+                Cancel
+            </button>
+
+            <button class="primary" id="modalConfirm">
+                Continue
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<footer>
+
+    <div class="disclaimer">
+        SCHOOL DEMO / FICTIONAL DATA ONLY
+    </div>
+
+    <p>NORTHSTAR REGIONAL BANK · EDUCATIONAL PROJECT</p>
+
+</footer>
+
+
+<script>
+
+// DEMO LOGIN DETAILS
+
+const DEMO_EMAIL = "demo.fredrickson@example.edu";
+const DEMO_PASSWORD = "DemoUser2026!";
+
+
+// SAMPLE TRANSACTIONS
+
+const initialTransactions = [
+
+    {
+        name: "Payroll Deposit",
+        date: "Dec 29, 2026",
+        status: "Completed",
+        amount: 3250,
+        type: "deposit"
+    },
+
+    {
+        name: "Grocery Market",
+        date: "Dec 28, 2026",
+        status: "Completed",
+        amount: -86.42,
+        type: "expense"
+    },
+
+    {
+        name: "Electric Utility",
+        date: "Dec 26, 2026",
+        status: "Completed",
+        amount: -124.80,
+        type: "expense"
+    },
+
+    {
+        name: "Online Transfer",
+        date: "Dec 24, 2026",
+        status: "Completed",
+        amount: -300,
+        type: "expense"
+    },
+
+    {
+        name: "Coffee House",
+        date: "Dec 22, 2026",
+        status: "Completed",
+        amount: -12.75,
+        type: "expense"
+    },
+
+    {
+        name: "Mobile Check Deposit",
+        date: "Dec 20, 2026",
+        status: "Completed",
+        amount: 450,
+        type: "deposit"
+    },
+
+    {
+        name: "Fuel Station",
+        date: "Dec 18, 2026",
+        status: "Completed",
+        amount: -48.20,
+        type: "expense"
+    },
+
+    {
+        name: "Streaming Service",
+        date: "Dec 16, 2026",
+        status: "Pending",
+        amount: -15.99,
+        type: "expense"
+    },
+
+    {
+        name: "Retail Refund",
+        date: "Dec 14, 2026",
+        status: "Completed",
+        amount: 39.99,
+        type: "deposit"
+    }
+
+];
+
+
+// LOAD SAVED DATA
+
+let saved = JSON.parse(
+    localStorage.getItem("northstarDemo")
+);
+
+let balance = saved ? saved.balance : 10000;
+
+let transactions = saved
+    ? saved.transactions
+    : initialTransactions;
+
+
+// LOGIN
+
+document.getElementById("loginForm")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+    if (
+        email === DEMO_EMAIL &&
+        password === DEMO_PASSWORD
+    ) {
+
+        document.getElementById("loginView")
+        .classList.add("hidden");
+
+        document.getElementById("dashboardView")
+        .classList.remove("hidden");
+
+        renderTransactions();
+
+    } else {
+
+        document.getElementById("loginError")
+        .textContent = "Invalid demo credentials.";
+
+    }
+
+});
+
+
+// LOGOUT
+
+function logout() {
+
+    document.getElementById("dashboardView")
+    .classList.add("hidden");
+
+    document.getElementById("loginView")
+    .classList.remove("hidden");
+
+    document.getElementById("password").value = "";
+
+}
+
+
+// UPDATE BALANCE
+
+function updateBalance() {
+
+    document.getElementById("balance")
+    .textContent = balance.toLocaleString("en-US", {
+        style: "currency",
+        currency: "USD"
+    });
+
+}
+
+
+// SAVE DATA
+
+function saveData() {
+
+    localStorage.setItem(
+        "northstarDemo",
+        JSON.stringify({
+            balance,
+            transactions
+        })
+    );
+
+}
+
+
+// DISPLAY TRANSACTIONS
+
+function renderTransactions(filter = "All") {
+
+    updateBalance();
+
+    const container =
+        document.getElementById("transactionList");
+
+    container.innerHTML = "";
+
+    const filtered = transactions.filter(t => {
+
+        if (filter === "All") return true;
+
+        if (filter === "Deposits")
+            return t.type === "deposit";
+
+        return t.type === "expense";
+
+    });
+
+    filtered.forEach(t => {
+
+        const row = document.createElement("div");
+
+        row.className = "transaction";
+
+        const amountClass =
+            t.amount > 0 ? "deposit" : "expense";
+
+        row.innerHTML = `
+            <div>${t.name}</div>
+            <div>${t.date}</div>
+            <div>${t.status}</div>
+            <div class="amount ${amountClass}">
+                ${t.amount > 0 ? "+" : "−"}$${Math.abs(t.amount).toFixed(2)}
+            </div>
+        `;
+
+        container.appendChild(row);
+
+    });
+
+}
+
+
+// FILTER
+
+function filterTransactions(filter, button) {
+
+    document.querySelectorAll(".filter")
+    .forEach(b => b.classList.remove("active"));
+
+    button.classList.add("active");
+
+    renderTransactions(filter);
+
+}
+
+
+// OPEN MODAL
+
+let currentAction = "";
+
+function openModal(action) {
+
+    currentAction = action;
+
+    document.getElementById("modalTitle")
+    .textContent = action;
+
+    const content =
+        document.getElementById("modalContent");
+
+    if (action === "Cards") {
+
+        content.innerHTML = `
+            <p>Fictional Northstar demo card.</p>
+            <h2>•••• •••• •••• 4821</h2>
+            <p>FREDRICKSON RICHARD ARTHUR</p>
+            <p>No real card or payment service is connected.</p>
+        `;
+
+        document.getElementById("modalConfirm")
+        .textContent = "Close";
+
+    } else {
+
+        document.getElementById("modalConfirm")
+        .textContent = "Simulate";
+
+        content.innerHTML = `
+
+            <p>This is a local educational simulation.</p>
+
+            <label>Amount (USD)</label>
+
+            <input
+                type="number"
+                id="actionAmount"
+                min="0.01"
+                step="0.01"
+                placeholder="Enter amount"
+            >
+
+            <label>Description</label>
+
+            <input
+                type="text"
+                id="actionNote"
+                placeholder="Enter description"
+            >
+
+        `;
+
+    }
+
+    document.getElementById("overlay")
+    .classList.remove("hidden");
+
+}
+
+
+// CLOSE MODAL
+
+function closeModal() {
+
+    document.getElementById("overlay")
+    .classList.add("hidden");
+
+}
+
+
+// CONFIRM ACTION
+
+document.getElementById("modalConfirm")
+.addEventListener("click", function() {
+
+    if (currentAction === "Cards") {
+
+        closeModal();
+        return;
+
+    }
+
+    const amount = Number(
+        document.getElementById("actionAmount").value
+    );
+
+    const note =
+        document.getElementById("actionNote").value;
+
+    if (!Number.isFinite(amount) || amount <= 0) {
+
+        alert("Enter a valid amount.");
+        return;
+
+    }
+
+    let transactionAmount;
+
+    if (currentAction === "Deposit") {
+
+        transactionAmount = amount;
+
+    } else {
+
+        transactionAmount = -amount;
+
+        if (amount > balance) {
+
+            alert("Insufficient demo balance.");
+            return;
+
+        }
+
+    }
+
+    balance += transactionAmount;
+
+    transactions.unshift({
+
+        name: note || currentAction,
+
+        date: new Date().toLocaleDateString(),
+
+        status: "Completed",
+
+        amount: transactionAmount,
+
+        type: transactionAmount > 0
+            ? "deposit"
+            : "expense"
+
+    });
+
+    saveData();
+
+    renderTransactions();
+
+    closeModal();
+
+});
+
+
+// ADD MOCK TRANSACTION
+
+function addMockTransaction() {
+
+    balance += 125.50;
+
+    transactions.unshift({
+
+        name: "Sample Demo Deposit",
+
+        date: new Date().toLocaleDateString(),
+
+        status: "Completed",
+
+        amount: 125.50,
+
+        type: "deposit"
+
+    });
+
+    saveData();
+
+    renderTransactions();
+
+    alert("Mock deposit added successfully.");
+
+}
+
+</script>
+
+</body>
+</html>
